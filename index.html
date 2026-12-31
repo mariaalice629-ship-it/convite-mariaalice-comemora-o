@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comemoração de Formatura - Maria Alice Ramos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --gold-light: #f0d998;
+      --gold: #c69a3f;
+      --gold-dark: #916d22;
+      --ink: #1a1a1a;
+      --paper: #f6f4ef;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: var(--paper);
+      color: #2c2825;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-editorial { font-family: 'Cinzel', serif; }
+    .font-serif-body { font-family: 'Cormorant Garamond', serif; }
+    .font-sans-modern { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Fundo com a sua imagem textura.png */
+    .custom-texture {
+      background-color: #f6f4ef;
+      background-image: url('textura.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: repeat;
+    }
+
+    .text-gold {
+      background: linear-gradient(135deg, #a87f2b 0%, #dfc06e 48%, #9b7321 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .border-gold-thin {
+      border-color: rgba(198, 154, 63, 0.55);
+    }
+
+    .double-frame {
+      position: relative;
+      border: 1px solid #d4d0c7;
+    }
+    .double-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid #dedad2;
+      pointer-events: none;
+    }
+
+    .arch-outer {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border: 1px solid #c69a3f;
+      padding: 8px;
+      background: transparent;
+    }
+    .arch-inner {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border: 4px solid #161616;
+      overflow: hidden;
+      background: #161616;
+    }
+
+    /* Capa Interativa */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #cover-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Botão de abertura moderno */
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 38px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #171614 0%, #2d2922 100%);
+      color: #f3dfb0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      border: 1px solid rgba(198, 154, 63, 0.7);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+    }
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .diamond-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .diamond-divider .line {
+      height: 1px;
+      width: 48px;
+      background-color: #9b958b;
+    }
+    .diamond-divider .diamond {
+      width: 6px;
+      height: 6px;
+      background-color: #c69a3f;
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="custom-texture min-h-screen antialiased">
+
+  <!-- CAPA DE ABERTURA -->
+  <div id="cover-overlay" class="custom-texture p-4">
+    <div class="double-frame w-full max-w-md min-h-[88vh] flex flex-col items-center justify-center text-center px-6 py-12 bg-white/55 backdrop-blur-[2px] shadow-xl">
+      <p class="font-editorial text-[11px] sm:text-xs tracking-[0.28em] text-[#45413c] uppercase">
+        Farmácia • UNIVASF
+      </p>
+      <p class="font-editorial text-[11px] tracking-[0.26em] text-[#6d675f] uppercase mt-2">
+        Convite de Formatura
+      </p>
+
+      <div class="w-[1px] h-6 bg-[#c69a3f] my-6 opacity-70"></div>
+
+      <h2 class="font-script text-5xl sm:text-6xl text-gold leading-tight">
+        Maria Alice Ramos
+      </h2>
+      <p class="font-serif-body italic text-xl text-[#3b3733] mt-1">
+        Farmacêutica
+      </p>
+
+      <button
+        type="button"
+        id="open-invite-btn"
+        onclick="openInvite()"
+        class="open-btn mt-12"
+      >
+        <span>Abrir Convite</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="main-content" class="max-w-md mx-auto custom-texture min-h-screen shadow-2xl border-x border-[#e5e1d8]">
+    
+    <!-- SEÇÃO 1: FOTO EM ARCO + APRESENTAÇÃO -->
+    <section class="px-6 pt-10 pb-10 text-center bg-white/40">
+      <div class="arch-outer mx-auto max-w-[300px]">
+        <div class="arch-inner aspect-[3/4]">
+          <img
+            src="foto.png"
+            alt="Maria Alice Ramos - Farmacêutica"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <p class="font-editorial text-[11px] tracking-[0.28em] text-[#45413c] uppercase">
+          Farmácia • UNIVASF
+        </p>
+        <p class="font-editorial text-[11px] tracking-[0.24em] text-[#6d675f] uppercase mt-1">
+          Turma 2026.2
+        </p>
+
+        <div class="w-[1px] h-4 bg-[#6d675f] mx-auto my-4 opacity-50"></div>
+
+        <p class="font-serif-body italic text-[20px] leading-snug text-[#3a3632] px-2">
+          Com imensa alegria, tenho a honra de convidar você para celebrar a minha formatura
+        </p>
+
+        <h1 class="font-script text-5xl sm:text-6xl text-gold mt-6 leading-none">
+          Maria Alice Ramos
+        </h1>
+
+        <p class="font-editorial text-sm tracking-[0.3em] text-[#3a3632] uppercase mt-4">
+          Farmacêutica
+        </p>
+
+        <div class="diamond-divider my-6">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+
+        <p class="font-editorial text-xs tracking-[0.2em] text-[#45413c] uppercase">
+          19 de Fevereiro de 2027
+        </p>
+        <p class="font-editorial text-[11px] tracking-[0.22em] text-[#6d675f] uppercase mt-1">
+          Petrolina-PE
+        </p>
+
+        <a
+          href="#comemoracao"
+          class="inline-block w-full bg-[#0e0e0e] text-white font-editorial text-xs tracking-[0.3em] uppercase py-4 mt-7 hover:bg-[#2a2723] transition"
+        >
+          Comemoração
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: CONTAGEM REGRESSIVA (04/01/2027 a 19/02/2027) -->
+    <section class="px-5 py-10">
+      <div class="relative bg-white/80 backdrop-blur-[1px] border border-[#cfc9be] px-6 py-12 text-center shadow-sm">
+        <p class="font-editorial text-[10px] tracking-[0.3em] text-[#5c564e] uppercase">
+          Salve a Data
+        </p>
+        <h3 class="font-serif-body text-3xl text-[#2c2825] mt-2 leading-tight">
+          Contagem regressiva<br/>para o grande dia
+        </h3>
+
+        <div class="grid grid-cols-2 gap-y-8 gap-x-4 mt-8 max-w-[260px] mx-auto">
+          <div>
+            <span id="days" class="font-serif-body text-5xl text-gold font-medium block">46</span>
+            <span class="font-editorial text-[10px] tracking-[0.25em] text-[#5c564e] uppercase mt-1 block">Dias</span>
+          </div>
+          <div>
+            <span id="hours" class="font-serif-body text-5xl text-gold font-medium block">00</span>
+            <span class="font-editorial text-[10px] tracking-[0.25em] text-[#5c564e] uppercase mt-1 block">Horas</span>
+          </div>
+          <div>
+            <span id="minutes" class="font-serif-body text-5xl text-gold font-medium block">00</span>
+            <span class="font-editorial text-[10px] tracking-[0.25em] text-[#5c564e] uppercase mt-1 block">Min</span>
+          </div>
+          <div>
+            <span id="seconds" class="font-serif-body text-5xl text-gold font-medium block">00</span>
+            <span class="font-editorial text-[10px] tracking-[0.25em] text-[#5c564e] uppercase mt-1 block">Seg</span>
+          </div>
+        </div>
+
+        <p class="font-editorial text-[11px] tracking-[0.22em] text-[#45413c] uppercase mt-10">
+          19 de Fevereiro de 2027
+        </p>
+        <p class="font-editorial text-[10px] tracking-[0.24em] text-[#6d675f] uppercase mt-1">
+          Petrolina-PE
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: MENSAGEM DE AGRADECIMENTO -->
+    <section class="px-5 py-8 text-center">
+      <h3 class="font-serif-body text-4xl text-[#2c2825] leading-tight">
+        Mensagem de<br/>Agradecimento
+      </h3>
+
+      <div class="diamond-divider my-5">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="bg-white/90 border border-[#cfc9be] px-7 py-9 text-center font-serif-body text-[18px] leading-relaxed text-[#3f3a34] space-y-5 shadow-sm">
+        <p>
+          Primeiramente, agradeço a Deus, por ter guiado meus passos, fortalecido minha fé e permanecido ao meu lado durante toda essa caminhada.
+        </p>
+        <p>
+          À minha Santa Teresinha, minha intercessora e amiga no céu, agradeço por sua presença e intercessão em cada etapa dessa trajetória.
+        </p>
+        <p>
+          Aos meus pais, <strong>Francisco Erivaldo</strong> e <strong>Janaina Ramos</strong>, minha eterna gratidão. Sem o amor, o apoio, os esforços e os ensinamentos de vocês, nada disso seria possível. Obrigada por acreditarem em mim, por não medirem esforços para que eu realizasse meus sonhos e por serem meu porto seguro em todos os momentos.
+        </p>
+        <p>
+          A todos que, de alguma maneira, contribuíram para que eu chegasse até aqui, minha sincera gratidão. Esta conquista também é de vocês!
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: APENAS COMEMORAÇÃO -->
+    <section id="comemoracao" class="px-5 py-8 text-center">
+      <h3 class="font-serif-body text-4xl text-[#2c2825]">Comemoração</h3>
+
+      <div class="diamond-divider my-5">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="bg-white/90 border border-[#cfc9be] p-6 text-center shadow-sm">
+        <div class="w-10 h-10 rounded-full border border-gold-thin flex items-center justify-center mx-auto mb-3 text-[#c69a3f]">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <h4 class="font-editorial text-sm tracking-[0.25em] uppercase text-[#1f1f1f]">Festa de Comemoração</h4>
+        <p class="font-serif-body text-xl text-[#3f3a34] mt-3">
+          19/02/2027 • 22:00h
+        </p>
+        <p class="font-sans-modern text-xs text-[#6b655c] mt-1">
+          Chácara Bem Estar, Estrada do Rodeadouro — Petrolina-PE
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Ch%C3%A1cara+Bem+Estar+Estrada+do+Rodeadouro+Petrolina+PE"
+          target="_blank"
+          class="inline-flex items-center gap-2 mt-5 font-editorial text-[10px] tracking-[0.24em] uppercase border border-[#1a1a1a] px-5 py-2.5 hover:bg-[#1a1a1a] hover:text-white transition"
+        >
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Ver Localização
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: CONFIRMAÇÃO DE PRESENÇA (RSVP) -->
+    <section class="px-5 pt-4 pb-14 text-center">
+      <div class="bg-white/90 border border-[#cfc9be] p-7 shadow-sm">
+        <p class="font-editorial text-[10px] tracking-[0.28em] text-[#6d675f] uppercase">
+          RSVP
+        </p>
+        <h3 class="font-serif-body text-3xl text-[#2c2825] mt-1">
+          Confirme sua Presença
+        </h3>
+        <p class="font-sans-modern text-xs text-[#6b655c] mt-2 mb-6">
+          Digite seu nome abaixo para confirmar diretamente pelo WhatsApp.
+        </p>
+
+        <input
+          type="text"
+          id="guest-name"
+          placeholder="Seu nome completo"
+          class="w-full font-sans-modern text-sm text-center px-4 py-3.5 border border-[#cfc9be] bg-[#faf9f6] focus:outline-none focus:border-[#c69a3f] mb-4"
+        />
+
+        <button
+          type="button"
+          onclick="confirmRSVP()"
+          class="w-full bg-[#0e0e0e] text-white font-editorial text-xs tracking-[0.26em] uppercase py-4 hover:bg-[#2a2723] transition flex items-center justify-center gap-2"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Confirmar no WhatsApp
+        </button>
+      </div>
+
+      <footer class="mt-10 text-center">
+        <p class="font-script text-4xl text-gold">Maria Alice Ramos</p>
+        <p class="font-editorial text-[10px] tracking-[0.26em] text-[#6d675f] uppercase mt-1">
+          Farmácia • UNIVASF • 2026.2
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    function openInvite() {
+      var overlay = document.getElementById('cover-overlay');
+      if (overlay) {
+        overlay.classList.add('opened');
+        setTimeout(function () {
+          overlay.style.display = 'none';
+        }, 650);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Contagem Regressiva de 04/01/2027 até 19/02/2027 às 22:00h
+    var startDate = new Date("2027-01-04T00:00:00-03:00").getTime();
+    var targetDate = new Date("2027-02-19T22:00:00-03:00").getTime();
+    var pageLoadedAt = Date.now();
+
+    function updateCountdown() {
+      var now = Date.now();
+      var diff;
+
+      if (now < startDate) {
+        diff = Math.max(0, (targetDate - startDate) - (now - pageLoadedAt));
+      } else {
+        diff = Math.max(0, targetDate - now);
+      }
+
+      var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      var s = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function confirmRSVP() {
+      var name = document.getElementById('guest-name').value.trim();
+      if (!name) {
+        alert('Por favor, digite seu nome antes de confirmar!');
+        return;
+      }
+      var phone = '5589981287375';
+      var msg = encodeURIComponent(
+        'Olá, Maria Alice! Aqui é ' + name + '. Confirmo minha presença na sua comemoração de formatura! 🎉🥂'
+      );
+      window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
